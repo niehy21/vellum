@@ -1,0 +1,33 @@
+# Build & generated documentation directories
+/build/
+/out/
+/cmake-build-*/
+/docs/api/
+
+# IDE / Editor
+/.vs/
+/.vscode/
+/.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# Compiled objects & binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
+Thumbs.db

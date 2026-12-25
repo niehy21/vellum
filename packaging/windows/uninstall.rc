@@ -1,0 +1,4 @@
+#include <winuser.h>
+
+1 ICON "../../tools/vellum_studio/app/vellum_studio.ico"
+1 RT_MANIFEST "uninstall.manifest"

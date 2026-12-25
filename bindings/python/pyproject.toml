@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vellum"
+version = "1.0.0"
+description = "Python bindings for the Vellum PDF engine (requires the vellum_c shared library)"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+packages = ["vellum"]
+
+[tool.setuptools.package-data]
+vellum = ["py.typed"]

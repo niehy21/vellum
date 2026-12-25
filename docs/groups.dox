@@ -1,0 +1,49 @@
+/**
+ * @defgroup vellum_core Core Utilities
+ * @brief Zero-copy binary I/O, Result<T> error model, SecurityLimits, JSON, and Standard 14 metrics.
+ */
+
+/**
+ * @defgroup vellum_cos COS Syntax Layer
+ * @brief ISO 32000 Carousel Object System (COS) lexer, AST objects, parser, and serializer.
+ */
+
+/**
+ * @defgroup vellum_codec Stream Codecs
+ * @brief Pure C++20 PDF stream encoders, decoders, and TIFF/PNG predictors.
+ */
+
+/**
+ * @defgroup vellum_crypto Cryptography & PKI
+ * @brief Pure C++20 hashing, symmetric ciphers, ASN.1 DER, RSA/RSA-PSS, ECDSA P-256/P-384, PKCS#12, and OS stores.
+ */
+
+/**
+ * @defgroup vellum_doc Document Model
+ * @brief PDF document lifecycle, XRef, writer, encryption, assembly, annotations, AcroForm, layers, signatures, PDF/A, and optimizer.
+ */
+
+/**
+ * @defgroup vellum_content Content Engine
+ * @brief Content stream VM, font/CMap/SFNT parsers, text extraction, layout analysis, page/paragraph editing, redaction, and OCR injection.
+ */
+
+/**
+ * @defgroup vellum_render Rendering & Comparison
+ * @brief Color management (ICC v2/v4), shadings, DisplayList IR, headless RGBA/PNG rasterizer, SVG backend, and visual/text PDF diff.
+ */
+
+/**
+ * @defgroup vellum_convert Format Conversions
+ * @brief Pure C++20 bidirectional conversions between Images/Markdown/HTML, PDF, standalone HTML, DOCX, and XLSX.
+ */
+
+/**
+ * @defgroup vellum_c_api C99 Stable ABI
+ * @brief Binary-stable C99 API (`include/vellum/c/vellum.h`) powering Python, WebAssembly, and foreign language bindings.
+ */
+
+/**
+ * @defgroup vellum_i18n Internationalization
+ * @brief Localized UI and CLI message catalogs (`en-US`, `zh-CN`, `ja-JP`) decoupled from PDF core libraries.
+ */

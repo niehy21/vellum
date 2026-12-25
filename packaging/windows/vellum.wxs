@@ -1,0 +1,119 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="Vellum Studio"
+           Manufacturer="Vellum"
+           Version="$(var.Version)"
+           UpgradeCode="7A4D8F2E-9C3B-4E61-B2A5-8F1E3D7C4A90"
+           Scope="perUser"
+           InstallerVersion="500">
+
+    <SummaryInformation Description="Vellum Studio PDF Reader &amp; Editor"
+                        Manufacturer="Vellum" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Vellum Studio is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="VellumStudioIcon"
+          SourceFile="$(var.SourceDir)\tools\vellum_studio\app\vellum_studio.ico" />
+    <Property Id="ARPPRODUCTICON" Value="VellumStudioIcon" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <Property Id="INSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="FindInstallFolder"
+                      Root="HKCU"
+                      Key="Software\Vellum\Studio"
+                      Name="InstallDir"
+                      Type="raw" />
+    </Property>
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" />
+
+    <WixVariable Id="WixUILicenseRtf"
+                 Value="$(var.SourceDir)\packaging\windows\LICENSE.rtf" />
+    <ui:WixUI Id="WixUI_InstallDir" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsLocalDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Vellum Studio" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppStartMenuFolder" Name="Vellum Studio" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="VellumStudioExe" Guid="91F4E2A0-6B1D-4A8C-9E32-4C7D8B5A1E01">
+        <File Id="VellumStudioExeFile" Source="$(var.BinDir)\vellum-studio.exe" />
+        <RemoveFile Id="RemoveConfigIni" Name="config.ini" On="uninstall" />
+        <RemoveFolder Id="RemoveInstallDir" Directory="INSTALLFOLDER" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsLocalDir" Directory="ProgramsLocalDir" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\Vellum\Studio" Name="InstallDir"
+                       Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      </Component>
+
+      <Component Id="VellumCliExe" Guid="91F4E2A0-6B1D-4A8C-9E32-4C7D8B5A1E02">
+        <File Id="VellumCliExeFile" Source="$(var.BinDir)\vellum.exe" />
+        <RegistryValue Root="HKCU" Key="Software\Vellum\Studio" Name="Cli"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="VellumCDll" Guid="91F4E2A0-6B1D-4A8C-9E32-4C7D8B5A1E03">
+        <File Id="VellumCDllFile" Source="$(var.BinDir)\libvellum_c.dll" />
+        <RegistryValue Root="HKCU" Key="Software\Vellum\Studio" Name="CAbi"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="VellumUninstallExe" Guid="91F4E2A0-6B1D-4A8C-9E32-4C7D8B5A1E04">
+        <File Id="VellumUninstallExeFile" Source="$(var.BinDir)\uninstall.exe" />
+        <RegistryValue Root="HKCU" Key="Software\Vellum\Studio" Name="Uninstaller"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="VellumLicense" Guid="91F4E2A0-6B1D-4A8C-9E32-4C7D8B5A1E05">
+        <File Id="VellumLicenseFile" Source="$(var.SourceDir)\LICENSE" />
+        <RegistryValue Root="HKCU" Key="Software\Vellum\Studio" Name="License"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="AppShortcuts">
+      <Component Id="StartMenuShortcuts" Directory="AppStartMenuFolder"
+                 Guid="91F4E2A0-6B1D-4A8C-9E32-4C7D8B5A1E06">
+        <Shortcut Id="StartMenuStudioShortcut"
+                  Name="Vellum Studio"
+                  Description="Vellum Studio PDF Reader &amp; Editor"
+                  Target="[INSTALLFOLDER]vellum-studio.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="VellumStudioIcon" />
+        <Shortcut Id="StartMenuUninstallShortcut"
+                  Name="Uninstall Vellum Studio"
+                  Description="Uninstall Vellum Studio"
+                  Target="[INSTALLFOLDER]uninstall.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="VellumStudioIcon" />
+        <RemoveFolder Id="RemoveStartMenuFolder" Directory="AppStartMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\Vellum\Studio" Name="StartMenu"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder"
+                 Guid="91F4E2A0-6B1D-4A8C-9E32-4C7D8B5A1E07">
+        <Shortcut Id="DesktopStudioShortcut"
+                  Name="Vellum Studio"
+                  Description="Vellum Studio PDF Reader &amp; Editor"
+                  Target="[INSTALLFOLDER]vellum-studio.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="VellumStudioIcon" />
+        <RegistryValue Root="HKCU" Key="Software\Vellum\Studio" Name="Desktop"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="MainFeature" Title="Vellum Studio" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentGroupRef Id="AppShortcuts" />
+    </Feature>
+  </Package>
+</Wix>

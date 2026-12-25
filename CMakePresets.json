@@ -1,0 +1,118 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "VELLUM_BUILD_TOOLS": "ON"
+      }
+    },
+    {
+      "name": "windows-msvc-debug",
+      "displayName": "Windows MSVC Debug",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl"
+      }
+    },
+    {
+      "name": "windows-clang-debug",
+      "displayName": "Windows Clang Debug (ASan)",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "VELLUM_ENABLE_ASAN": "ON",
+        "VELLUM_WARNINGS_AS_ERRORS": "ON"
+      }
+    },
+    {
+      "name": "unix-clang-asan",
+      "displayName": "Linux/macOS Clang Debug (ASan + UBSan)",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "VELLUM_ENABLE_ASAN": "ON",
+        "VELLUM_ENABLE_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "emscripten-wasm",
+      "displayName": "WebAssembly (Emscripten)",
+      "inherits": "base",
+      "generator": "Ninja",
+      "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VELLUM_BUILD_GUI": "OFF",
+        "VELLUM_BUILD_TOOLS": "OFF",
+        "VELLUM_BUILD_WASM": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VELLUM_WARNINGS_AS_ERRORS": "ON",
+        "VELLUM_STATIC_RUNTIME": "ON"
+      }
+    },
+    {
+      "name": "windows-release-portable",
+      "displayName": "Windows Standalone Portable Release (Static Runtime)",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "VELLUM_WARNINGS_AS_ERRORS": "ON",
+        "VELLUM_STATIC_RUNTIME": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-msvc-debug",
+      "configurePreset": "windows-msvc-debug"
+    },
+    {
+      "name": "windows-clang-debug",
+      "configurePreset": "windows-clang-debug"
+    },
+    {
+      "name": "unix-clang-asan",
+      "configurePreset": "unix-clang-asan"
+    },
+    {
+      "name": "emscripten-wasm",
+      "configurePreset": "emscripten-wasm"
+    },
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "windows-release-portable",
+      "configurePreset": "windows-release-portable"
+    }
+  ]
+}
